@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>📝 To-Do List</title>
+  <style>
+    body {
+      background: radial-gradient(circle at 20% 20%, #ffecd2 0%, #fcb69f 100%);
+      font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 750px;
+      margin: 48px auto;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(252,182,159,0.18);
+      padding: 40px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    h2 {
+      text-align: center;
+      color: #fcb69f;
+      margin-bottom: 32px;
+      font-size: 2.6em;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 12px #ffecd244;
+    }
+    .task-form {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 32px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .task-form input, .task-form select {
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 2px solid #fcb69f;
+      font-size: 1em;
+      outline: none;
+      background: #ffecd2;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+    .task-form input:focus, .task-form select:focus {
+      border: 2px solid #ffecd2;
+      box-shadow: 0 0 8px #fcb69f44;
+    }
+    .task-form button {
+      background: linear-gradient(90deg, #fcb69f 0%, #ffecd2 100%);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 28px;
+      font-size: 1em;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 2px 8px #fcb69f33;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    .task-form button:hover {
+      background: linear-gradient(90deg, #ffecd2 0%, #fcb69f 100%);
+      box-shadow: 0 4px 16px #fcb69f44;
+      color: #fcb69f;
+    }
+    #searchInput {
+      margin-bottom:16px; width:60%; padding:8px 12px; border-radius:8px; border:1px solid #fcb69f;
+      display:block; margin-left:auto; margin-right:auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px #fcb69f22;
+    }
+    th, td {
+      padding: 16px 12px;
+      text-align: left;
+      font-size: 1em;
+    }
+    th {
+      background: linear-gradient(90deg, #fcb69f 0%, #ffecd2 100%);
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: 1px;
+      border: none;
+    }
+    tr:nth-child(even) {
+      background: #ffecd244;
+    }
+    tr:hover {
+      background: #fcb69f22;
+      transition: background 0.2s;
+    }
+    .overdue {
+      background: #ffe5e5 !important;
+    }
+    .actions button {
+      margin-right: 8px;
+      padding: 8px 18px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      font-weight: 500;
+    }
+    .actions button:first-child {
+      background: #fcb69f;
+      color: #fff;
+    }
+    .actions button:last-child {
+      background: #ff6f61;
+      color: #fff;
+    }
+    .actions button:hover {
+      opacity: 0.85;
+      box-shadow: 0 2px 8px #fcb69f44;
+    }
+    .dashboard {
+      margin-bottom:24px; text-align:center; font-size:1.1em;
+    }
+    .history-section {
+      margin-top: 32px;
+      background: #fff8f4;
+      border-radius: 10px;
+      padding: 16px;
+      min-height: 40px;
+      box-shadow: 0 2px 8px #fcb69f22;
+    }
+    .history-section h3 {
+      margin-top: 0;
+      color: #fcb69f;
+      font-size: 1.2em;
+      font-weight: 700;
+    }
+    .history-section ul {
+      padding-left: 18px;
+      margin: 0;
+    }
+    .history-section li {
+      margin-bottom: 8px;
+      font-size: 1em;
+    }
+    .reminder-section {
+      margin-top: 24px;
+      background: #fffbe6;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 2px 8px #fcb69f22;
+      color: #d35400;
+      font-weight: 500;
+    }
+    @media (max-width: 900px) {
+      .container { padding: 20px 5px; }
+      .task-form { flex-direction: column; gap: 10px; }
+      #searchInput { width: 95%; }
+      th, td { padding: 8px 4px; font-size: 0.95em; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📝 To-Do List</h2>
+    <div class="task-form">
+      <input type="text" id="taskInput" placeholder="Task Input">
+      <input type="date" id="dateInput">
+      <select id="priorityInput">
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+      <select id="statusInput">
+        <option value="Pending">Pending</option>
+        <option value="Completed">Completed</option>
+      </select>
+      <button onclick="addTask()">Add Task</button>
+    </div>
+    <input type="text" id="searchInput" placeholder="Search tasks...">
+    <div id="dashboard" class="dashboard"></div>
+    <div id="reminderSection" class="reminder-section" style="display:none;"></div>
+    <h3>All Tasks</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Task Name</th>
+          <th>Date</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="tasksTable"></tbody>
+    </table>
+    <div class="history-section">
+      <h3>Task History</h3>
+      <ul id="historyList"></ul>
+    </div>
+  </div>
+  <script>
+    let editingId = null;
+    let allTasks = [];
+    let history = [];
+
+    async function fetchTasks() {
+      const res = await fetch('/tasks');
+      allTasks = await res.json();
+      renderTasks();
+      updateDashboard(allTasks);
+      showOverdueReminder(allTasks);
+      fetchSmartReminder();
+    }
+
+    function renderTasks() {
+      const table = document.getElementById('tasksTable');
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      let tasks = allTasks;
+      if (search) {
+        tasks = tasks.filter(task =>
+          task.task.toLowerCase().includes(search) ||
+          task.priority.toLowerCase().includes(search) ||
+          task.status.toLowerCase().includes(search)
+        );
+      }
+      table.innerHTML = '';
+      tasks.forEach(task => {
+        const isOverdue = task.status === "Pending" && new Date(task.date) < new Date();
+        if (editingId === task._id) {
+          table.innerHTML += `
+            <tr${isOverdue ? ' class="overdue"' : ''}>
+              <td><input type="text" id="editTask" value="${task.task}"></td>
+              <td><input type="date" id="editDate" value="${task.date}"></td>
+              <td>
+                <select id="editPriority">
+                  <option value="High" ${task.priority === "High" ? "selected" : ""}>High</option>
+                  <option value="Medium" ${task.priority === "Medium" ? "selected" : ""}>Medium</option>
+                  <option value="Low" ${task.priority === "Low" ? "selected" : ""}>Low</option>
+                </select>
+              </td>
+              <td>
+                <select id="editStatus">
+                  <option value="Pending" ${task.status === "Pending" ? "selected" : ""}>Pending</option>
+                  <option value="Completed" ${task.status === "Completed" ? "selected" : ""}>Completed</option>
+                </select>
+              </td>
+              <td class="actions">
+                <button onclick="saveEdit('${task._id}')">Save</button>
+                <button onclick="cancelEdit()">Cancel</button>
+              </td>
+            </tr>
+          `;
+        } else {
+          table.innerHTML += `
+            <tr${isOverdue ? ' class="overdue"' : ''}>
+              <td>${task.task}</td>
+              <td>${task.date}</td>
+              <td>${task.priority}</td>
+              <td>${task.status}</td>
+              <td class="actions">
+                <button onclick="editTask('${task._id}')">Edit</button>
+                <button onclick="deleteTask('${task._id}')">Delete</button>
+              </td>
+            </tr>
+          `;
+        }
+      });
+    }
+
+    function updateDashboard(tasks) {
+      const dashboard = document.getElementById('dashboard');
+      const total = tasks.length;
+      const completed = tasks.filter(t => t.status === "Completed").length;
+      const pending = tasks.filter(t => t.status === "Pending").length;
+      const overdue = tasks.filter(t => t.status === "Pending" && new Date(t.date) < new Date()).length;
+      dashboard.innerHTML = `
+        <b>Total:</b> ${total} &nbsp; 
+        <b>Completed:</b> ${completed} &nbsp; 
+        <b>Pending:</b> ${pending} &nbsp; 
+        <b>Overdue:</b> <span style="color:#ff6f61">${overdue}</span>
+      `;
+    }
+
+    function showOverdueReminder(tasks) {
+      const overdue = tasks.filter(t => t.status === "Pending" && new Date(t.date) < new Date()).length;
+      if (overdue > 0 && !window._overdueAlerted) {
+        window._overdueAlerted = true;
+        setTimeout(() => {
+          alert(`You have ${overdue} overdue task(s)!`);
+        }, 500);
+      }
+    }
+
+    async function fetchSmartReminder() {
+      const res = await fetch('/tasks/reminder');
+      const reminders = await res.json();
+      const reminderSection = document.getElementById('reminderSection');
+      if (reminders.length > 0) {
+        reminderSection.style.display = "block";
+        reminderSection.innerHTML = `<b>Smart Reminder:</b><br>` +
+          reminders.map(t => `• ${t.task} <span style="color:#d35400;">[${t.date}]</span>`).join('<br>');
+      } else {
+        reminderSection.style.display = "none";
+        reminderSection.innerHTML = "";
+      }
+    }
+
+    async function addTask() {
+      const task = document.getElementById('taskInput').value;
+      const date = document.getElementById('dateInput').value;
+      const priority = document.getElementById('priorityInput').value;
+      const status = document.getElementById('statusInput').value;
+      if (!task || !date) return alert('Task and Date required!');
+      await fetch('/tasks', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ task, date, priority, status })
+      });
+      document.getElementById('taskInput').value = '';
+      document.getElementById('dateInput').value = '';
+      fetchTasks();
+    }
+
+    async function deleteTask(id) {
+      const task = allTasks.find(t => t._id === id);
+      await fetch(`/tasks/${id}`, { method: 'DELETE' });
+      addHistory('Deleted', task);
+      fetchTasks();
+    }
+
+    function editTask(id) {
+      editingId = id;
+      renderTasks();
+    }
+
+    function cancelEdit() {
+      editingId = null;
+      renderTasks();
+    }
+
+    async function saveEdit(id) {
+      const task = document.getElementById('editTask').value;
+      const date = document.getElementById('editDate').value;
+      const priority = document.getElementById('editPriority').value;
+      const status = document.getElementById('editStatus').value;
+      await fetch(`/tasks/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ task, date, priority, status })
+      });
+      addHistory('Edited', { task, priority });
+      editingId = null;
+      fetchTasks();
+    }
+
+    // Task History
+    function addHistory(action, task) {
+      if (!task) return;
+      const entry = `${new Date().toLocaleString()}: <b>${action}</b> - ${task.task} [${task.priority}]`;
+      history.unshift(entry);
+      if (history.length > 5) history = history.slice(0, 5);
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const historyList = document.getElementById('historyList');
+      historyList.innerHTML = history.length
+        ? history.map(h => `<li>${h}</li>`).join('')
+        : '<li>No history yet.</li>';
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderTasks);
+
+    renderHistory();
+    fetchTasks();
+  </script>
+</body>
+</html>
